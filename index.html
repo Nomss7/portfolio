@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc629">
 <title>Noémie Victor · SIRH, AMOA et conduite du changement</title>
 <meta name="description" content="Portfolio de Noémie Victor, chargée de mission AMOA RH en alternance chez Swiss Life et étudiante en Master SIRH à l'Université Paris 1 Panthéon-Sorbonne.">
 <meta property="og:title" content="Noémie Victor · SIRH, AMOA et conduite du changement">
@@ -13,192 +14,250 @@
 <meta property="og:image" content="https://noemie-victor.fr/assets/silvaro-accueil.jpg">
 <link rel="canonical" href="https://noemie-victor.fr/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%;font-display:swap}
 :root{
-  --paper:#faf8f4; --paper-2:#f1ede5;
-  --ink:#1b1a18; --ink-2:#4f4c46; --ink-3:#6b675f;
-  --rule:#dcd6ca; --accent:#1f3a5f;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --soleil:#ffc629; --foret:#1e3d2a; --encre:#10241a; --bleu:#2f4fe0; --rose:#ffb3c7; --blanc:#fff; --brume:#eef3ef;
+  --gris:#4c5f54; --trait:#cfdad2;
+  --ease:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-p{margin:0 0 16px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
-@media (max-width:640px){.wrap{padding:0 20px}}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 16px;z-index:20}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 1.0625rem/1.6 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+p,h1,h2,h3,h4,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px;border-radius:4px}
+.foret :focus-visible{outline-color:var(--soleil)}
+::selection{background:var(--encre);color:var(--soleil)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--encre);color:#fff;padding:12px 16px;z-index:20}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2{font-weight:800;font-stretch:118%;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(2.25rem,5vw,4rem)}
+h3{font-size:1.375rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.chapo{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.45;max-width:38em}
 
-/* En-tête */
-.top{border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-top:24px;padding-bottom:16px}
-.brand{font-family:var(--serif);font-size:20px;color:var(--ink);text-decoration:none}
-.top nav ul{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;margin:0;padding:0;font-size:15px}
-.top nav a{color:var(--ink-2);text-decoration:none}
-.top nav a:hover{color:var(--ink);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;border:2px solid var(--encre);background:none;color:var(--encre);font:600 1rem/1.2 "Archivo",sans-serif;text-decoration:none;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 120ms var(--ease)}
+.btn.plein{background:var(--encre);color:#fff}
+.btn:active{transform:scale(.97)}
+.foret .btn{border-color:#fff;color:#fff}
+.foret .btn.plein{background:var(--soleil);border-color:var(--soleil);color:var(--encre)}
+@media (hover:hover){.btn:hover{background:var(--encre);color:#fff}.btn.plein:hover{background:var(--foret)}.foret .btn:hover{background:#fff;color:var(--encre)}.foret .btn.plein:hover{background:#ffd866}}
 
-/* Présentation */
-.intro{padding:64px 0 64px}
-.intro .wrap{display:grid;grid-template-columns:1fr 200px;gap:64px;align-items:start}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
-.role-line{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--ink-2);margin:0 0 32px}
-.intro p.txt{font-size:18px;line-height:1.6;max-width:36em}
-.intro .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-weight:500}
-.intro figure{margin:6px 0 0}
-.intro figure .ph{width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden}
-.intro figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
-@media (max-width:760px){.intro{padding:40px 0}.intro .wrap{grid-template-columns:1fr;gap:32px}.intro figure{order:-1}.intro figure .ph{width:120px}}
+/* Ouverture */
+.ouverture{background:var(--soleil)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:8px 32px;flex-wrap:wrap;min-height:76px}
+.haut nav ul{display:flex;flex-wrap:wrap;gap:0 28px}
+.haut a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.haut nav a:hover{text-decoration:underline}
+.marque{font-weight:800;font-stretch:118%;letter-spacing:-.02em;font-size:1.125rem}
+.tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,410px);gap:56px;align-items:end}
+.tete .mots{padding:32px 0 48px}
+h1{font-size:clamp(3.5rem,9.2vw,7.75rem);line-height:.88;margin-left:-.04em}
+.poste{font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:700;line-height:1.2;letter-spacing:-.015em;margin:28px 0 16px}
+.tete .mots p+p:not(.poste){margin-top:12px}
+.tete .txt{max-width:37em;font-size:1.125rem;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tete figure{align-self:end}
+.tete figure img{width:100%;aspect-ratio:5/6;object-fit:cover;object-position:50% 0;border-radius:12px 12px 0 0}
 
-/* Sections */
-section.part{border-top:1px solid var(--rule);padding:64px 0}
-section.part .wrap{display:grid;grid-template-columns:180px 1fr;gap:40px}
-h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2;margin:0}
-@media (min-width:861px){section.part h2{position:sticky;top:24px;align-self:start}#projets h2{position:static}}
-@media (max-width:860px){section.part{padding:48px 0}section.part .wrap{grid-template-columns:1fr;gap:20px}}
-h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px}
-.sub{color:var(--ink-3);font-size:15px;margin:0 0 20px}
-.body{max-width:42em}
-.body p,.body li{color:var(--ink-2)}
-.body b{color:var(--ink);font-weight:600}
-.project+.project{margin-top:64px;padding-top:64px;border-top:1px dashed var(--rule)}
+/* Planning : la signature du site */
+.planning{background:var(--blanc);padding:28px 0 40px}
+.planning .wrap{position:relative}
+.plan{--mois:84;display:grid;grid-template-columns:112px minmax(0,1fr);row-gap:8px;font-size:1rem}
+.plan .nom{font-weight:600;align-self:center}
+.piste,.axe{position:relative}
+.axe{height:56px;padding-top:28px;color:var(--gris);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.axe span{position:absolute;left:calc(var(--d)/var(--mois)*100%);padding-left:6px;line-height:28px}
+.piste{height:44px;background:var(--brume);border-radius:6px}
+.piste i{position:absolute;top:0;bottom:0;left:calc(var(--d)/var(--mois)*100%);width:2px;background:#fff}
+.barre{position:absolute;z-index:1;top:0;bottom:0;left:calc(var(--d)/var(--mois)*100% + 2px);width:calc((var(--f) - var(--d))/var(--mois)*100% - 4px);display:flex;align-items:center;padding:0 12px;border-radius:6px;font-weight:600;white-space:nowrap;text-decoration:none;overflow:hidden;transition:filter 160ms ease}
+.barre:hover{text-decoration:underline}
+.b-rose{background:var(--rose)}.b-bleu{background:var(--bleu);color:#fff}.b-vert{background:var(--foret);color:#fff}
+.barre.point{overflow:visible;padding:0}
+.barre.point span{position:absolute;right:calc(100% + 10px);color:var(--encre)}
+.auj{position:absolute;top:0;bottom:0;left:calc(var(--d)/var(--mois)*100%);width:0;border-left:2px dashed var(--encre);pointer-events:none}
+.plan>:nth-child(-n+2){grid-row:1}.plan>:nth-child(3),.plan>:nth-child(4){grid-row:2}.plan>:nth-child(5),.plan>:nth-child(6){grid-row:3}.plan>:nth-child(7),.plan>:nth-child(8){grid-row:4}
+.plan>:nth-child(2n+1){grid-column:1}.plan>:nth-child(2n){grid-column:2}
+.plan>.calque{grid-column:2;grid-row:1/5;position:relative;pointer-events:none}
+.auj b{position:absolute;top:0;left:0;padding-left:8px;font-size:.9375rem;font-weight:700;line-height:28px;white-space:nowrap;background:#fff;padding-right:6px}
 
-/* Démo */
-.demo{margin:8px 0 32px;border:1px solid var(--rule);background:#fff}
-.demo .shot{position:relative;display:block}
+/* Projets */
+.bloc{padding:96px 0}
+.foret{background:var(--foret);color:#fff}
+.rose{background:var(--rose)}
+.brume{background:var(--brume)}
+#p3{max-width:14.2em}
+.entete{display:grid;gap:20px;margin-bottom:48px}
+.demo{border-radius:12px;overflow:hidden}
+.demo .shot{display:block}
 .demo .shot img{width:100%;aspect-ratio:1280/760;object-fit:cover;object-position:top}
-.demo iframe{display:block;width:100%;height:max(640px,calc(100vh - 120px));border:0;background:#f7f3ea}
-.demo:fullscreen iframe,.demo iframe:fullscreen{height:100vh}
-/* Sur grand écran, la démo sort de la colonne de texte et se centre sur l'écran */
-@media (min-width:861px){
-  .demo{--c:min(976px,calc(100vw - 64px));--w:min(1240px,calc(100vw - 48px));width:var(--w);margin-left:calc((var(--c) - var(--w)) / 2 - 220px);scroll-margin-top:16px}
-}
-.demo .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 16px;border-top:1px solid var(--rule);background:var(--paper);font-size:14.5px}
-.demo .bar span{color:var(--ink-2)}
-.demo .bar .acts{display:flex;gap:20px;font-weight:500}
-.demo button.lk{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.demo:not(.on) #reload{display:none}
-.demo.on #launch-btn{display:none}
+.demo iframe{display:block;width:100%;height:max(640px,calc(100vh - 110px));border:0;background:#f7f3ea}
+.demo iframe:fullscreen{height:100vh}
+.demo-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.demo-act p{flex:1 1 20em;max-width:36em}
+.demo:not(.on)~.demo-act #reload,.demo.on~.demo-act #launch-btn{display:none}
+.recit{display:grid;grid-template-columns:repeat(12,1fr);gap:40px;margin-top:72px}
+.recit>div{grid-column:span 4}
+.recit h3{margin-bottom:10px}
+.ecrans{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:72px}
+.ecrans img{border-radius:8px}
+.ecrans figcaption{margin-top:12px}
+.livr{margin:80px 0 24px;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+.fiches{display:grid;grid-template-columns:5fr 7fr;gap:24px;color:var(--encre)}
+.fiche{background:#fff;border-radius:8px;padding:28px}
+.fiche:first-child{background:var(--soleil)}
+.fiche:last-child{grid-column:1/-1}
+.fiche .lab,.ex .lab{font-size:.9375rem;margin-bottom:8px}
+.fiche h3,.ex h3{margin-bottom:12px}
+.fiche q{display:block;margin-top:16px;font-weight:600;quotes:"« " " »"}
+.fiche dl,.ex dl{display:grid;grid-template-columns:88px 1fr;gap:6px 16px}
+dt{color:var(--gris)}
+.droits{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;align-items:start}
+table{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+th,td{padding:10px 12px;text-align:left;font-weight:600;line-height:1.25;overflow-wrap:break-word}
+thead th{vertical-align:bottom;font-weight:500;color:var(--gris);font-size:.9375rem}
+th:first-child{padding-left:0}
+td{border-radius:6px;background:var(--brume);color:var(--gris)}
+td.oui{background:var(--foret);color:#fff}
 
-/* Extraits de livrables */
-.excerpts{display:grid;gap:16px;margin:0 0 24px;max-width:46em}
-.ex{border:1px solid var(--rule);background:#fffdf9;padding:16px 20px}
-.ex .lab{font-size:13.5px;color:var(--ink-3);margin:0 0 6px}
-.ex .lab b{color:var(--ink-2);font-weight:600}
-.ex h4{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 8px}
-.ex p{color:var(--ink-2);font-size:15.5px;margin:0 0 8px}
-.ex q{display:block;font-size:15px;color:var(--ink);border-left:2px solid var(--accent);padding-left:12px;quotes:"« " " »"}
-.ex dl{display:grid;grid-template-columns:90px 1fr;gap:4px 16px;margin:0;font-size:15px}
-.ex dt{color:var(--ink-3)}.ex dd{margin:0;color:var(--ink)}
-.ex table{border-collapse:collapse;font-size:15px;width:100%;max-width:520px}
-.ex th,.ex td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--rule);font-weight:400}
-.ex thead th{color:var(--ink-3);font-size:13.5px}
-.ex tbody th{color:var(--ink)}
-.ex td{color:var(--ink-2)}
-.ex .note{font-size:14px;color:var(--ink-3);margin:8px 0 0}
-blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--ink)}
-.skills-used{font-size:14.5px;color:var(--ink-3);margin-top:20px}
-.col-title{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);margin:0 0 16px}
-.col-title.next{margin-top:48px}
-.col-title.ext{margin-top:32px}
+/* Nuit des agents : même grille que le planning */
+.nuit{margin-top:64px}
+.nuit h3{margin-bottom:20px}
+.grille{display:grid;grid-template-columns:150px repeat(4,1fr) 1.25fr;gap:6px}
+.grille .t{font-size:.9375rem;color:var(--gris);padding-bottom:4px}
+.grille .nom{grid-column:1;font-weight:600;align-self:center}
+.grille .case{min-height:56px;display:flex;align-items:center;padding:8px 14px;border-radius:6px;font-weight:600;line-height:1.25}
+.grille .fond{grid-column:2/-1;background:var(--brume);border-radius:6px}
+.case.b-soleil{background:var(--soleil)}
+.case.stop{background:repeating-linear-gradient(135deg,#ffb3c7 0 10px,#ffd0dc 10px 20px)}
+.plis{margin-top:56px;border-top:2px solid var(--encre)}
+.plis details{border-bottom:2px solid var(--encre)}
+.plis summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;cursor:pointer;font-size:1.25rem;font-weight:700;list-style:none}
+.plis summary::-webkit-details-marker{display:none}
+.plis summary svg{flex:none;width:20px;height:20px;transition:transform 200ms var(--ease)}
+.plis details[open] summary svg{transform:rotate(45deg)}
+.team{display:grid;grid-template-columns:200px 1fr;gap:12px 24px;padding:8px 0 36px;max-width:60em}
+.team dt{color:var(--encre);font-weight:700}
+.excerpts{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:8px 0 36px}
+.ex{background:var(--brume);border-radius:8px;padding:28px}
+.ex:nth-child(2){grid-row:span 2}
+.ex .plain{list-style:disc;padding-left:20px}
+.ex dl{grid-template-columns:1fr;gap:2px}
+.ex dd+dt{margin-top:12px}
+
+/* Étude */
+.etude{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start}
+.etude .corps{display:grid;gap:28px;margin-top:40px;max-width:40em}
+.etude h3{margin-bottom:8px}
+.etude h2{font-size:clamp(2rem,4.2vw,3.25rem)}
+.etude blockquote{align-self:end;background:#fff;border-radius:8px;padding:32px;font-size:clamp(1.375rem,2.2vw,1.75rem);font-weight:700;line-height:1.25;letter-spacing:-.015em}
+.etude blockquote p{font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.5;margin-bottom:16px}
 
 /* Parcours */
-.rows{list-style:none;margin:0;padding:0}
-.rows>li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.rows>li:first-child{padding-top:0}
-.rows .when{font-size:14.5px;color:var(--ink-3);padding-top:4px;margin:0}
-.rows h3{font-size:22px;margin:0 0 2px}
-.rows .where{font-size:15px;color:var(--ink-2);margin:0 0 10px}
-.rows ul{margin:0;padding-left:16px;color:var(--ink-2);font-size:15.5px}
-.rows ul li+li{margin-top:6px}
-@media (max-width:560px){.rows>li{grid-template-columns:1fr;gap:2px}}
+.postes{display:grid;gap:56px;margin-top:48px}
+.postes>li{display:grid;grid-template-columns:4fr 8fr;gap:16px 48px}
+.postes .when{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:var(--bleu);color:#fff;font-weight:600;margin-bottom:14px}
+.postes h3{font-size:1.625rem}
+.postes .where{color:var(--gris);margin-top:6px}
+.postes ul{display:grid;gap:10px;max-width:44em}
+.postes ul li{padding-left:22px;position:relative}
+.postes ul li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:6px;border-radius:2px;background:var(--bleu)}
+.etudes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:72px}
+.etudes .when{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:var(--rose);font-weight:600;margin-bottom:14px}
+.etudes h3{font-size:1.125rem;margin-bottom:4px}
 
 /* Certifications */
-.certs{list-style:none;margin:0;padding:0;max-width:46em}
-.certs li{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
-.certs li:first-child{padding-top:0}
-.certs .logo{height:30px;display:flex;align-items:center}
-.certs .logo img{max-height:26px;width:auto;max-width:110px}
-.certs .logo .txt{font-family:var(--serif);font-size:15px;line-height:1.1;color:var(--ink-2)}
-.certs b{display:block;font-weight:500;font-size:16px}
-.certs small{display:block;color:var(--ink-3);font-size:14px}
-.certs .st{font-size:14px;color:var(--ink-3);white-space:nowrap}
-.certs .st.done{color:var(--ink)}
-@media (max-width:560px){.certs li{grid-template-columns:90px 1fr;gap:6px 16px}.certs .st{grid-column:2}.certs .logo img{max-width:86px;max-height:22px}}
+.certs{margin-top:40px;display:grid;gap:8px}
+.certs li{display:grid;grid-template-columns:150px 1fr 190px;gap:24px;align-items:center;background:#fff;border-radius:8px;padding:14px 14px 14px 24px;min-height:80px}
+.certs img{max-height:34px;width:auto;max-width:130px}
+.certs b{font-weight:700;font-size:1.125rem;line-height:1.3}
+.certs .txt{font-weight:700;line-height:1.15}
+.st{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;font-weight:600;background:repeating-linear-gradient(135deg,#ffe08a 0 10px,#ffedb8 10px 20px)}
+.st.done{background:var(--foret);color:#fff}
 
-/* Compétences */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.skills h3{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-2);margin:0 0 10px}
-.skills ul{list-style:none;margin:0;padding:0;font-size:15.5px}
-.skills li{padding:4px 0}
-.skills li small{color:var(--ink-3);font-size:14px}
-.skills h3.next{margin-top:24px}
-@media (max-width:860px){.skills{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.skills{grid-template-columns:1fr}}
+.skills{display:grid;grid-template-columns:5fr 4fr 3fr;gap:48px;margin-top:40px}
+.skills h3{margin-bottom:14px}
+.skills li{padding:6px 0;line-height:1.35}
+.skills small{display:block;font-size:.9375rem;color:var(--gris)}
+.skills h3.next{margin-top:32px}
 
 /* Contact */
-.contact p{font-size:18px;max-width:34em;color:var(--ink-2)}
-.mail{font-family:var(--serif);font-size:clamp(22px,3vw,30px);display:inline-block;margin:6px 16px 6px 0;word-break:break-all}
-.copy{font:500 14px var(--sans);color:var(--ink-2);background:none;border:1px solid var(--rule);padding:6px 12px;cursor:pointer;vertical-align:middle}
-.copy:hover{border-color:var(--ink);color:var(--ink)}
-.contact .more{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-weight:500;font-size:16.5px}
+.contact{background:var(--soleil)}
+.contact .chapo{margin:20px 0 28px}
+.mail{display:block;width:fit-content;max-width:100%;font-size:clamp(1.25rem,4.6vw,3.5rem);font-weight:800;font-stretch:105%;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+footer{background:var(--soleil);padding:0 0 40px;font-size:.9375rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
+footer summary{cursor:pointer;min-height:44px}
+footer details p{max-width:46em}
 
-footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color:var(--ink-3)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer summary{cursor:pointer}
-footer details p{margin:8px 0 0;max-width:46em}
-
-/* Équipe d'agents */
-.team{display:grid;grid-template-columns:180px 1fr;gap:0;margin:0 0 24px;max-width:46em;font-size:15.5px}
-.team dt,.team dd{padding:8px 0;border-bottom:1px solid var(--rule)}
-.team dt{color:var(--ink);font-weight:500}
-.team dd{margin:0;padding-left:24px;color:var(--ink-2)}
-@media (max-width:560px){.team{grid-template-columns:1fr}.team dt{border-bottom:0;padding-bottom:0}.team dd{padding-top:2px;padding-left:0}}
-.ex ul.plain{margin:0;padding-left:20px;color:var(--ink-2);font-size:15.5px}
-.ex ul.plain li+li{margin-top:4px}
-.ex dl dd+dt{margin-top:4px}
-
-/* Finitions typographiques */
-h1,h2,h3,h4{text-wrap:balance}
-p,li{text-wrap:pretty}
-.when,.sub,.rows .when{font-variant-numeric:tabular-nums}
-::selection{background:#dfe6ef;color:var(--ink)}
-
-/* Apparitions au défilement : désactivées si le visiteur réduit les animations */
-:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
-h2{width:fit-content}
-h2,.project>h3{background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-position:0 100%;background-size:100% 1px;padding-bottom:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.project>h3{display:inline}
-.project>h3+.sub{margin-top:8px}
 @media (prefers-reduced-motion:no-preference){
-  .js .reveal{opacity:0;transform:translateY(12px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
-  .js .reveal.in{opacity:1;transform:none}
-  .js .draw{background-size:0% 1px;transition:background-size 900ms var(--ease-out) 150ms}
-  .js .draw.in{background-size:100% 1px}
+  .plan .barre:not(.point){animation:pose 700ms var(--ease) backwards;animation-delay:calc(120ms + var(--d)*7ms)}
+  @keyframes pose{from{clip-path:inset(0 100% 0 0 round 6px)}to{clip-path:inset(0 0 0 0 round 6px)}}
+  .js .reveal{opacity:0;transition:opacity 450ms ease-out}
+  .js .reveal.in{opacity:1}
+  .js .draw{background-size:0% 8px;transition:background-size 600ms var(--ease)}
+  .js .draw.in{background-size:100% 8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.plis summary svg{transition:none}}
+h2.draw{width:fit-content;max-width:100%;padding-bottom:18px;background:linear-gradient(var(--b,var(--soleil)),var(--b,var(--soleil))) no-repeat 0 100%/100% 8px}
+
+@media (max-width:1000px){
+  .tete{gap:32px;grid-template-columns:minmax(0,1fr) 260px}
+  .recit>div{grid-column:1/-1!important;max-width:40em}.recit{gap:28px}
+  .etude,.droits,.excerpts{grid-template-columns:1fr}.etude{gap:40px}
+  .etudes{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .postes>li{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  .bloc{padding:64px 0}
+  .haut{padding-top:8px;padding-bottom:4px}
+  .haut{min-height:0}.marque{display:none!important}.haut nav{width:100%}
+  .haut nav ul{gap:0 8px;justify-content:space-between}
+  .haut nav a{font-size:.9375rem;font-stretch:84%}
+  .tete{grid-template-columns:1fr;gap:0}
+  .tete .mots{padding:20px 0 32px}
+  .tete figure img{aspect-ratio:1/1}
+  .actions .btn{flex:1 1 auto;justify-content:center}
+  .plan{grid-template-columns:1fr;font-size:.875rem;font-stretch:80%;row-gap:4px}
+  .plan .nom{margin-top:10px;font-stretch:100%}
+  .plan .vide{display:none}
+  .plan>*{grid-column:1!important;grid-row:auto!important}
+  .plan>.calque{display:none}
+  .axe{height:28px;padding-top:0}
+  .axe{font-size:.8125rem}
+  .axe span{padding-left:2px}
+  .barre{padding:0 5px;font-stretch:68%}
+  .barre .plus{display:none}
+  .fiches,.ecrans,.etudes,.skills{grid-template-columns:1fr}
+  .fiche,.ex{padding:20px}
+  .fiche:last-child{grid-column:auto}
+  th,td{padding:10px 6px;font-size:.875rem;font-stretch:85%}
+  thead th{font-size:.8125rem}
+  .grille{grid-template-columns:1fr}
+  .grille .t,.grille .fond{display:none}
+  .grille .nom,.grille .case{grid-column:1!important;grid-row:auto!important}
+  .grille .nom{margin-top:10px}
+  .team{grid-template-columns:1fr;gap:2px}.team dd{margin-bottom:12px}
+  .certs li{grid-template-columns:1fr;gap:12px;padding:20px}
+  .st{width:fit-content}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#contenu">Noémie Victor</a>
+<div class="ouverture">
+  <header class="haut wrap">
+    <a class="marque" href="#contenu">Noémie Victor</a>
     <nav aria-label="Navigation principale">
       <ul>
         <li><a href="#projets">Projets</a></li>
@@ -206,110 +265,137 @@ h2,.project>h3{background-image:linear-gradient(var(--accent),var(--accent));bac
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#competences">Compétences</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="assets/cv-noemie-victor.pdf" download>CV (PDF)</a></li>
       </ul>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main id="contenu">
-
-<section class="intro" aria-labelledby="nom">
-  <div class="wrap">
-    <div>
+  <section class="tete wrap" id="contenu" aria-labelledby="nom">
+    <div class="mots">
       <h1 id="nom">Noémie Victor</h1>
-      <p class="role-line">AMOA SIRH, en alternance chez Swiss Life</p>
-      <p class="txt">Je fais le lien entre les équipes RH et les outils qu'elles utilisent. Chez Swiss Life, j'accompagne les utilisateurs de Workday, je rédige des spécifications, j'anime des ateliers et je prépare les recettes. En parallèle, je suis le Master SIRH de Paris&nbsp;1 Panthéon-Sorbonne jusqu'en 2028.</p>
+      <p class="poste">AMOA SIRH, en alternance chez Swiss Life</p>
+      <p class="txt">Je fais le lien entre les équipes RH et les outils qu'elles utilisent. Chez Swiss Life, j'accompagne les utilisateurs de Workday, je rédige des spécifications, j'anime des ateliers et je prépare les recettes.</p>
       <p class="txt">Avant, j'ai passé trois ans en administration RH chez NaTran. Je sais ce que vit un utilisateur quand l'outil ne suit pas.</p>
-      <p class="links">
-        <a href="#silvaro">Essayer mon SIRH, Silvarô</a>
-        <a href="assets/cv-noemie-victor.pdf" download>Télécharger mon CV</a>
-        <a href="https://www.linkedin.com/in/noemievictor" target="_blank" rel="noopener">LinkedIn</a>
-      </p>
+      <div class="actions">
+        <a class="btn plein" href="#silvaro">Essayer mon SIRH</a>
+        <a class="btn" href="assets/cv-noemie-victor.pdf" download>Télécharger mon CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/noemievictor" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-    <figure>
-      <div class="ph"><img src="assets/noemie-victor.jpg" alt="Portrait de Noémie Victor" width="540" height="540"></div>
+    <figure><img src="assets/noemie-victor-portrait.jpg" alt="Portrait de Noémie Victor, souriante, avec des lunettes et un pull noir" width="960" height="962"></figure>
+  </section>
+
+  <section class="planning" aria-label="Mon parcours en planning, de 2021 à 2028">
+    <div class="wrap">
+      <div class="plan">
+        <div class="vide"></div><div class="axe" aria-hidden="true"><span style="--d:4">2022</span><span style="--d:16">2023</span><span style="--d:28">2024</span><span style="--d:40">2025</span><span style="--d:52">2026</span><span style="--d:64">2027</span><span style="--d:76">2028</span></div>
+        <div class="nom">Études</div>
+        <div class="piste"><i style="--d:4"></i><i style="--d:16"></i><i style="--d:28"></i><i style="--d:40"></i><i style="--d:52"></i><i style="--d:64"></i><i style="--d:76"></i>
+          <a class="barre b-rose" href="#formation" style="--d:0;--f:23">Bac STMG</a>
+          <a class="barre b-rose" href="#formation" style="--d:24;--f:48">DUT GEA</a>
+          <a class="barre b-rose" href="#formation" style="--d:48;--f:60">L<span class="plus">icence&nbsp;</span>3</a>
+          <a class="barre b-rose" href="#formation" style="--d:60;--f:84">Master SIRH</a>
+        </div>
+        <div class="nom">Entreprise</div>
+        <div class="piste"><i style="--d:4"></i><i style="--d:16"></i><i style="--d:28"></i><i style="--d:40"></i><i style="--d:52"></i><i style="--d:64"></i><i style="--d:76"></i>
+          <a class="barre b-bleu" href="#parcours" style="--d:23;--f:60">NaTran<span class="plus">, assistante RH</span></a>
+          <a class="barre b-bleu" href="#parcours" style="--d:60;--f:84">Swiss Life<span class="plus">, AMOA RH</span></a>
+        </div>
+        <div class="nom">Projets</div>
+        <div class="piste"><i style="--d:4"></i><i style="--d:16"></i><i style="--d:28"></i><i style="--d:40"></i><i style="--d:52"></i><i style="--d:64"></i><i style="--d:76"></i>
+          <a class="barre b-vert point" href="#silvaro" style="--d:63;--f:64.4"><span>Silvarô SIRH</span></a>
+        </div>
+        <div class="calque" aria-hidden="true"><div class="auj" id="auj" hidden><b>Aujourd'hui</b></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main>
+<div id="projets">
+
+<section class="bloc foret" id="silvaro" aria-labelledby="p1">
+  <div class="wrap">
+    <div class="entete">
+      <h2 class="draw" id="p1">Silvarô, le SIRH que j'ai conçu</h2>
+      <p class="chapo">Une entreprise fictive de 470 salariés, cinq profils, et un outil en ligne que vous pouvez essayer maintenant.</p>
+    </div>
+    <figure class="demo" id="demo-silvaro">
+      <a class="shot" id="launch" href="https://sirh.noemie-victor.fr" target="_blank" rel="noopener" aria-label="Lancer la démo de Silvarô SIRH"><img src="assets/silvaro-accueil.jpg" alt="Page d'accueil de Silvarô SIRH, vue par un manager" width="1280" height="1000"></a>
     </figure>
+    <div class="demo-act">
+      <p>Connectez-vous en un clic avec un profil de démonstration. Les données sont fictives et repartent à zéro chaque nuit.</p>
+      <button class="btn plein" type="button" id="launch-btn">Lancer la démo ici</button>
+      <button class="btn" type="button" id="reload">Recharger</button>
+      <button class="btn" type="button" id="fs">Plein écran</button>
+      <a class="btn" href="https://sirh.noemie-victor.fr" target="_blank" rel="noopener">Nouvel onglet</a>
+    </div>
+
+    <div class="recit reveal">
+      <div><h3>Le besoin</h3><p>Silvarô fabrique du mobilier à Lyon, Saint-Étienne et Valence. Un congé validé trop vite peut laisser un atelier sans cariste CACES ni sauveteur secouriste. Les RH doivent aussi suivre les habilitations, les visites médicales et les entretiens professionnels.</p></div>
+      <div><h3>Mon rôle</h3><p>J'ai tenu la maîtrise d'ouvrage : expression de besoin pour chaque profil, règles de gestion des congés selon le droit français, matrice des droits d'accès. Claude, une IA, a écrit le code à partir de mes spécifications. Avant chaque mise en ligne, je recette la version et je décide GO ou NO GO.</p></div>
+      <div><h3>Le résultat</h3><p>Congés, planning, annuaire, habilitations, échéancier, pilotage RH : le SIRH tourne, et seize contrôles vérifient la cohérence des données. Dernière recette complète le 18 décembre 2026 : 346 cas de test, tous réussis, décision GO.</p></div>
+    </div>
+
+    <div class="ecrans reveal">
+      <figure><img src="assets/silvaro-formation.jpg" alt="Catalogue de formation de Silvarô SIRH" width="1440" height="900" loading="lazy"><figcaption>Une salariée demande une formation dans le catalogue.</figcaption></figure>
+      <figure><img src="assets/silvaro-arrivees.jpg" alt="Suivi des arrivées dans Silvarô SIRH" width="1440" height="900" loading="lazy"><figcaption>Les RH suivent l'avancement de chaque arrivée.</figcaption></figure>
+    </div>
+
+    <h3 class="livr">Trois extraits de mes livrables</h3>
+    <div class="fiches reveal">
+      <div class="fiche">
+        <p class="lab">Règle de gestion, congés payés</p>
+        <h3>Une demande ne peut pas dépasser le solde disponible</h3>
+        <p>Le solde déduit les demandes déjà en attente. Le serveur refuse la demande, même si quelqu'un contourne l'écran.</p>
+        <q>Solde insuffisant : 15 j demandés pour 11 j disponibles (demandes en attente déduites).</q>
+      </div>
+      <div class="fiche">
+        <p class="lab">Cahier de recette, cas CONG-006</p>
+        <h3>Refus si solde insuffisant</h3>
+        <dl><dt>Profil</dt><dd>Salarié</dd><dt>Étapes</dt><dd>Congés › demander plus de jours que le disponible › Envoyer</dd><dt>Attendu</dt><dd>Message « Solde insuffisant », aucune demande créée</dd><dt>Priorité</dt><dd>P1</dd><dt>Statut</dt><dd><b>OK</b></dd></dl>
+      </div>
+      <div class="fiche droits">
+        <div><p class="lab">Matrice des droits, fiche d'un salarié</p><h3>Qui voit quoi</h3><p>Le manager ne voit que les membres de son équipe.</p></div>
+        <table>
+          <thead><tr><th scope="col">Profil</th><th scope="col">Solde de congés</th><th scope="col">Salaire</th><th scope="col">Visites médicales</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Collègue</th><td>non</td><td>non</td><td>non</td></tr>
+            <tr><th scope="row">Manager</th><td class="oui">oui</td><td>non</td><td>non</td></tr>
+            <tr><th scope="row">RH</th><td class="oui">oui</td><td class="oui">oui</td><td class="oui">oui</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="part" id="projets" aria-labelledby="h-projets">
+<section class="bloc" id="agents" aria-labelledby="p3">
   <div class="wrap">
-    <h2 class="draw" id="h-projets">Projets</h2>
-    <div>
+    <div class="entete">
+      <h2 class="draw" id="p3">Dix agents IA travaillent la nuit, je tranche le matin</h2>
+      <p class="chapo">Chaque nuit, un agent orchestrateur lit la liste des priorités et décide qui travaille sur Silvarô, et dans quel ordre. Le matin, je trouve un bilan et les questions qui m'attendent.</p>
+    </div>
 
-      <article class="project" id="silvaro" aria-labelledby="p1">
-        <h3 class="draw" id="p1">Silvarô SIRH</h3>
-        <p class="sub">Projet personnel, 2026, en ligne sur sirh.noemie-victor.fr</p>
+    <div class="nuit reveal">
+      <h3>La nuit du 18 décembre 2026, tour par tour</h3>
+      <div class="grille">
+        <div class="t" style="grid-column:2;grid-row:1">Tour 1</div><div class="t" style="grid-column:3;grid-row:1">Tour 2</div><div class="t" style="grid-column:4;grid-row:1">Tour 3</div><div class="t" style="grid-column:5;grid-row:1">Tour 4</div><div class="t" style="grid-column:6;grid-row:1">Le matin</div>
+        <div class="nom" style="grid-row:2">Design</div><div class="fond" style="grid-row:2"></div><div class="case b-rose" style="grid-column:2;grid-row:2">21 constats</div>
+        <div class="nom" style="grid-row:3">Veille légale</div><div class="fond" style="grid-row:3"></div><div class="case b-rose" style="grid-column:2;grid-row:3">28 écarts</div>
+        <div class="nom" style="grid-row:4">Cheffe de projet</div><div class="fond" style="grid-row:4"></div><div class="case stop" style="grid-column:2/4;grid-row:4">Export PDF prêt, bloqué par la recette</div>
+        <div class="nom" style="grid-row:5">Testeur</div><div class="fond" style="grid-row:5"></div><div class="case b-rose" style="grid-column:4;grid-row:5">14 tâches jouées</div>
+        <div class="nom" style="grid-row:6">LinkedIn</div><div class="fond" style="grid-row:6"></div><div class="case b-rose" style="grid-column:5;grid-row:6">Un brouillon</div>
+        <div class="nom" style="grid-row:7">Noémie</div><div class="fond" style="grid-row:7"></div><div class="case b-soleil" style="grid-column:6;grid-row:7">Tests corrigés, 346 sur 346, mise en ligne</div>
+      </div>
+    </div>
 
-        <figure class="demo reveal" id="demo-silvaro">
-          <a class="shot" id="launch" href="https://sirh.noemie-victor.fr" target="_blank" rel="noopener" aria-label="Lancer la démo de Silvarô SIRH">
-            <img src="assets/silvaro-accueil.jpg" alt="Page d'accueil de Silvarô SIRH, vue par un manager" width="1280" height="1000" loading="lazy">
-          </a>
-          <figcaption class="bar">
-            <span>Connectez-vous en un clic avec un profil de démonstration. Les données sont fictives et repartent à zéro chaque nuit.</span>
-            <span class="acts">
-              <button class="lk" type="button" id="launch-btn">Lancer la démo ici</button>
-              <button class="lk" type="button" id="reload">Recharger</button>
-              <button class="lk" type="button" id="fs">Plein écran</button>
-              <a href="https://sirh.noemie-victor.fr" target="_blank" rel="noopener">Nouvel onglet</a>
-            </span>
-          </figcaption>
-        </figure>
+    <div class="recit reveal">
+      <div style="grid-column:span 6"><h3>Mon rôle</h3><p>J'ai organisé l'équipe comme un projet SIRH : une fiche de poste par agent, des règles de décision, une liste de priorités et un registre des arbitrages. Les agents proposent, je décide. Ils ne touchent pas aux règles métier sans mon accord.</p></div>
+      <div style="grid-column:span 6"><h3>Ce qui a bloqué</h3><p>La recette a bloqué sur quatre tests qui dépendaient du calendrier. Les agents n'ont rien publié, et le bilan du matin l'a dit. J'ai corrigé les tests avec Claude, puis la version est partie en ligne.</p></div>
+    </div>
 
-        <div class="body reveal">
-          <p><b>Le besoin.</b> Silvarô est une entreprise fictive de 470 salariés qui fabrique du mobilier à Lyon, Saint-Étienne et Valence. Un congé validé trop vite peut laisser un atelier sans cariste CACES ni sauveteur secouriste. Les RH doivent aussi suivre les habilitations, les visites médicales et les entretiens professionnels.</p>
-          <p><b>Mon rôle.</b> J'ai tenu la maîtrise d'ouvrage. J'ai écrit l'expression de besoin pour chaque profil, les règles de gestion des congés selon le droit français et la matrice des droits d'accès. Claude, une IA, a écrit le code à partir de mes spécifications. Avant chaque mise en ligne, je recette la version et je décide GO ou NO GO.</p>
-          <p><b>Le résultat.</b> Le SIRH tourne avec cinq profils, du salarié à l'administratrice : congés, planning, annuaire, habilitations, échéancier, pilotage RH. Seize contrôles vérifient la cohérence des données. Dernière recette complète le 18 décembre 2026 : 346 cas de test, tous réussis, aucune anomalie, décision GO.</p>
-        </div>
-
-        <p class="col-title ext">Trois extraits de mes livrables</p>
-        <div class="excerpts reveal">
-          <div class="ex">
-            <p class="lab"><b>Règle de gestion</b> · congés payés</p>
-            <h4>Une demande ne peut pas dépasser le solde disponible</h4>
-            <p>Le solde déduit les demandes déjà en attente. Le serveur refuse la demande, même si quelqu'un contourne l'écran.</p>
-            <q>Solde insuffisant : 15 j demandés pour 11 j disponibles (demandes en attente déduites).</q>
-          </div>
-          <div class="ex">
-            <p class="lab"><b>Cahier de recette</b> · cas CONG-006</p>
-            <h4>Refus si solde insuffisant</h4>
-            <dl>
-              <dt>Profil</dt><dd>Salarié</dd>
-              <dt>Étapes</dt><dd>Congés › demander plus de jours que le disponible › Envoyer</dd>
-              <dt>Attendu</dt><dd>Message « Solde insuffisant », aucune demande créée</dd>
-              <dt>Priorité</dt><dd>P1</dd>
-              <dt>Statut</dt><dd>OK</dd>
-            </dl>
-          </div>
-          <div class="ex">
-            <p class="lab"><b>Matrice des droits</b> · fiche d'un salarié</p>
-            <h4>Qui voit quoi</h4>
-            <table>
-              <thead><tr><th scope="col">Profil</th><th scope="col">Solde de congés</th><th scope="col">Salaire</th><th scope="col">Visites médicales</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Collègue</th><td>non</td><td>non</td><td>non</td></tr>
-                <tr><th scope="row">Manager</th><td>oui</td><td>non</td><td>non</td></tr>
-                <tr><th scope="row">RH</th><td>oui</td><td>oui</td><td>oui</td></tr>
-              </tbody>
-            </table>
-            <p class="note">Le manager ne voit que les membres de son équipe.</p>
-          </div>
-        </div>
-        <p class="skills-used">Expression de besoin, règles de gestion, droits d'accès, recette, pilotage RH.</p>
-      </article>
-
-      <article class="project" id="agents" aria-labelledby="p3">
-        <h3 class="draw" id="p3">L'équipe d'agents IA de Silvarô</h3>
-        <p class="sub">Projet personnel, décembre 2026. Dix agents Claude qui font avancer le SIRH pendant la nuit.</p>
-        <div class="body reveal">
-          <p><b>Le principe.</b> Chaque nuit à 2 h, un agent orchestrateur lit la liste des priorités et les rapports de la veille. Il décide quels agents travaillent, et dans quel ordre. La cheffe de projet réalise une amélioration, l'agent de recette la teste, et la version ne part en ligne que si la recette est au vert. Le matin, je trouve un bilan et les questions que je dois trancher.</p>
-          <p><b>Mon rôle.</b> J'ai organisé l'équipe comme un projet SIRH : une fiche de poste par agent, des règles de décision, une liste de priorités et un registre des arbitrages. Les agents proposent, je décide. Ils ne touchent pas aux règles métier sans mon accord et ne publient rien sans recette au vert.</p>
-          <p><b>Ce que ça donne.</b> La nuit du 18 décembre, l'audit design a relevé 21 constats, la veille légale 28 écarts au droit du travail, et le testeur a joué 14 tâches d'utilisateur. La cheffe de projet a livré l'export PDF du tableau des candidats, mais la recette a bloqué sur quatre tests qui dépendaient du calendrier. Les agents n'ont rien publié et le bilan du matin l'a dit. J'ai corrigé les tests avec Claude le matin même, et la version est partie en ligne après une recette à 346 sur 346.</p>
-        </div>
-
-        <p class="col-title ext">L'équipe</p>
-        <dl class="team reveal">
+    <div class="plis">
+      <details><summary>Les dix agents et leur travail <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><dl class="team">
           <dt>Orchestrateur</dt><dd>établit le plan de la nuit et rédige le bilan du matin.</dd>
           <dt>Cheffe de projet</dt><dd>choisit une amélioration dans la liste des priorités et la réalise.</dd>
           <dt>Recette</dt><dd>exécute le cahier de recette dans un navigateur et rend un verdict GO ou NO GO.</dd>
@@ -320,13 +406,11 @@ h2,.project>h3{background-image:linear-gradient(var(--accent),var(--accent));bac
           <dt>Vie de l'entreprise</dt><dd>joue une journée ordinaire : demandes, validations, candidatures.</dd>
           <dt>Veille RH</dt><dd>publie les alertes du jour pour les RH et chaque manager.</dd>
           <dt>Rédaction LinkedIn</dt><dd>prépare un brouillon de post. Je relis et je publie moi-même.</dd>
-        </dl>
-
-        <p class="col-title ext">Trois extraits du pilotage</p>
-        <div class="excerpts reveal">
+        </dl></details>
+      <details><summary>Garde-fous, arbitrage et bilan : trois extraits du pilotage <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><div class="excerpts">
           <div class="ex">
-            <p class="lab"><b>Règles de l'équipe</b> · garde-fous</p>
-            <h4>Ce que les agents n'ont pas le droit de faire</h4>
+            <p class="lab">Règles de l'équipe, garde-fous</p>
+            <h3>Ce que les agents n'ont pas le droit de faire</h3>
             <ul class="plain">
               <li>créer quoi que ce soit chez l'hébergeur, au DNS ou sur le serveur ;</li>
               <li>ajouter de l'IA dans le SIRH lui-même ;</li>
@@ -335,8 +419,8 @@ h2,.project>h3{background-image:linear-gradient(var(--accent),var(--accent));bac
             </ul>
           </div>
           <div class="ex">
-            <p class="lab"><b>Registre des arbitrages</b> · n°&nbsp;6, issu de la veille légale</p>
-            <h4>Entretien professionnel : quel rythme ?</h4>
+            <p class="lab">Registre des arbitrages, n°&nbsp;6, issu de la veille légale</p>
+            <h3>Entretien professionnel : quel rythme ?</h3>
             <dl>
               <dt>Question</dt><dd>Passer au nouveau régime légal (premier entretien dans l'année, puis tous les 4 ans, état des lieux à 8 ans), ou garder 2 ans en le présentant comme un choix de l'entreprise ?</dd>
               <dt>Proposé</dt><dd>Appliquer la réforme, avec une périodicité paramétrable.</dd>
@@ -344,198 +428,130 @@ h2,.project>h3{background-image:linear-gradient(var(--accent),var(--accent));bac
             </dl>
           </div>
           <div class="ex">
-            <p class="lab"><b>Bilan du matin</b> · 18 décembre 2026</p>
-            <h4>En bref</h4>
+            <p class="lab">Bilan du matin, 18 décembre 2026</p>
+            <h3>En bref</h3>
             <p>« Les 4 modules du 17/12 ont été audités, relus côté légal et testés en situation, et le brouillon LinkedIn est prêt. Rien n'a été publié : le PDF du tableau des candidats passe ses propres tests, mais la recette bute sur 4 tests du centre de contrôle qui dépendent du calendrier. »</p>
           </div>
-        </div>
-        <p class="skills-used">Organisation d'équipe, gouvernance, priorisation, arbitrage, recette.</p>
-      </article>
-
-      <article class="project" aria-labelledby="p2">
-        <h3 class="draw" id="p2">Le conseil SIRH : un métier, ses voies d'accès et ses compétences</h3>
-        <p class="sub">Étude de groupe, ateliers tutorés, Paris&nbsp;1. Avec Gabriela Rodrigues-Breen, sous la direction de M. Olivier Guillet.</p>
-        <div class="body reveal">
-          <p><b>La question.</b> Que fait un consultant SIRH, et comment le devient-on ? Nous avons regardé ce qu'apporte un cabinet, les modules d'un SIRH (core RH, paie et GTA, gestion des talents, people analytics), les formations qui y mènent et les compétences attendues.</p>
-          <p><b>La démarche.</b> Après une recherche documentaire, nous avons interrogé une consultante AMOA SIRH, un senior manager SIRH en cabinet, une consultante RH indépendante, le directeur du Master SIRH de Paris&nbsp;1 et d'anciens étudiants.</p>
-          <p><b>Les constats.</b> Le marché du SIRH progresse d'environ 8&nbsp;% par an depuis 2021 (source : RHmatin). La France compte deux masters SIRH, à Paris&nbsp;1 et à l'IAE de Montpellier ; on entre aussi dans le métier par la VAE ou les certifications éditeur. Les recruteurs cherchent la maîtrise des outils, l'analyse, la rédaction, la paie et l'aisance à l'oral.</p>
-          <p>Les professionnels rencontrés reviennent sur les mêmes sujets :</p>
-          <blockquote>la fiabilité de la donnée, l'harmonisation des processus et l'adoption de l'outil par ses utilisateurs.</blockquote>
-        </div>
-        <p class="skills-used">Recherche documentaire, entretiens, analyse du marché, présentation orale.</p>
-      </article>
-
+        </div></details>
     </div>
   </div>
 </section>
 
-<section class="part" id="parcours" aria-labelledby="h-parcours">
-  <div class="wrap">
-    <h2 class="draw" id="h-parcours">Parcours</h2>
+<section class="bloc rose" id="etude" aria-labelledby="p2">
+  <div class="wrap etude">
     <div>
-      <p class="col-title">Expérience</p>
-      <ol class="rows reveal">
-        <li>
-          <p class="when">Sept. 2026 – août 2028</p>
-          <div>
-            <h3>Chargée de mission AMOA RH</h3>
-            <p class="where">Swiss Life · alternance, en cours</p>
-            <ul>
+      <h2 class="draw" id="p2" style="--b:var(--encre)">Que fait un consultant SIRH, et comment le devient-on ?</h2>
+      <div class="corps reveal">
+        <p>Étude de groupe menée à Paris&nbsp;1 avec Gabriela Rodrigues-Breen, sous la direction de M.&nbsp;Olivier Guillet.</p>
+        <div><h3>La démarche</h3><p>Après une recherche documentaire, nous avons interrogé une consultante AMOA SIRH, un senior manager SIRH en cabinet, une consultante RH indépendante, le directeur du Master SIRH de Paris&nbsp;1 et d'anciens étudiants.</p></div>
+        <div><h3>Les constats</h3><p>Le marché du SIRH progresse d'environ 8&nbsp;% par an depuis 2021 (source : RHmatin). La France compte deux masters SIRH, à Paris&nbsp;1 et à l'IAE de Montpellier ; on entre aussi dans le métier par la VAE ou les certifications éditeur. Les recruteurs cherchent la maîtrise des outils, l'analyse, la rédaction, la paie et l'aisance à l'oral.</p></div>
+      </div>
+    </div>
+    <blockquote><p>Les professionnels rencontrés reviennent sur les mêmes sujets :</p>la fiabilité de la donnée, l'harmonisation des processus et l'adoption de l'outil par ses utilisateurs.</blockquote>
+  </div>
+</section>
+</div>
+
+<section class="bloc" id="parcours" aria-labelledby="h-parcours">
+  <div class="wrap">
+    <h2 class="draw" id="h-parcours" style="--b:var(--bleu)">Parcours</h2>
+    <ol class="postes">
+        <li><div><p class="when">Sept. 2026 à août 2028</p><h3>Chargée de mission AMOA RH</h3><p class="where">Swiss Life, en alternance</p></div><ul>
               <li>J'accompagne les utilisateurs et les référents métiers sur les outils SIRH, notamment Workday.</li>
               <li>Je réalise les analyses d'opportunité et de faisabilité, je rédige les spécifications fonctionnelles et j'anime les ateliers métiers.</li>
               <li>Je prépare les plans de recette et les cahiers de tests, je réalise les tests fonctionnels, je suis les anomalies et je participe aux validations avant mise en production.</li>
               <li>Je rédige la documentation fonctionnelle et les supports de formation, et j'accompagne les utilisateurs lors des déploiements et des campagnes RH.</li>
               <li>Je suis les plannings, les actions, les reportings et le budget des projets, et je participe aux instances de gouvernance.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="when">Août 2023 – août 2026</p>
-          <div>
-            <h3>Assistante RH, appui à la réglementation sociale</h3>
-            <p class="where">NaTran (ex-GRTgaz) · Bois-Colombes · alternance</p>
-            <ul>
+            </ul></li>
+        <li><div><p class="when">Août 2023 à août 2026</p><h3>Assistante RH, appui à la réglementation sociale</h3><p class="where">NaTran (ex-GRTgaz), Bois-Colombes, en alternance</p></div><ul>
               <li>J'ai suivi les effectifs et mis à jour chaque semaine les organigrammes des gestionnaires de paie et des managers. J'ai aussi préparé le reporting pour l'index Egapro.</li>
               <li>J'ai géré les mutations : bordereaux de nomination et courriers de décision après les commissions secondaires du personnel.</li>
               <li>J'ai coordonné l'intérim et suivi les entrées et sorties. En fin d'année, je contrôlais par tableaux croisés dynamiques la cohérence entre les données de la DRH et celles de l'équipe.</li>
               <li>Je traitais les courriers dans le SIRH UKG et répondais aux questions réglementaires de niveau 1 et 2, en lien avec le pôle Paie &amp; SIRH.</li>
               <li>J'ai rédigé un guide d'accueil pour les nouveaux arrivants et les nouveaux managers.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-
-      <p class="col-title next">Formation</p>
-      <ol class="rows reveal">
-        <li><p class="when">2026 – 2028</p><div><h3>Master SIRH, en alternance</h3><p class="where">Université Paris&nbsp;1 Panthéon-Sorbonne</p></div></li>
-        <li><p class="when">2025 – 2026</p><div><h3>Licence 3 Gestion, parcours RH</h3><p class="where">Université Paris&nbsp;1 Panthéon-Sorbonne</p></div></li>
-        <li><p class="when">2023 – 2025</p><div><h3>DUT GEA, gestion et pilotage des RH</h3><p class="where">IUT de Sénart-Fontainebleau</p></div></li>
-        <li><p class="when">2021 – 2023</p><div><h3>Baccalauréat STMG, mention bien</h3><p class="where">Lycée Jean-Pierre Vernant, Sèvres</p></div></li>
-      </ol>
-    </div>
+            </ul></li>
+    </ol>
+    <ol class="etudes" id="formation" aria-label="Formation">
+      <li><p class="when">2026 à 2028</p><h3>Master SIRH, en alternance</h3><p>Université Paris&nbsp;1 Panthéon-Sorbonne</p></li>
+      <li><p class="when">2025 à 2026</p><h3>Licence 3 Gestion, parcours RH</h3><p>Université Paris&nbsp;1 Panthéon-Sorbonne</p></li>
+      <li><p class="when">2023 à 2025</p><h3>DUT GEA, gestion et pilotage des RH</h3><p>IUT de Sénart-Fontainebleau</p></li>
+      <li><p class="when">2021 à 2023</p><h3>Baccalauréat STMG, mention bien</h3><p>Lycée Jean-Pierre Vernant, Sèvres</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="part" id="certifications" aria-labelledby="h-certif">
+<section class="bloc brume" id="certifications" aria-labelledby="h-certif">
   <div class="wrap">
     <h2 class="draw" id="h-certif">Certifications</h2>
-    <ul class="certs reveal">
-      <li>
-        <span class="logo"><img src="assets/logos/scrumstudy.png" alt="ScrumStudy" width="196" height="64"></span>
-        <span><b>Scrum Fundamentals Certified</b><small>ScrumStudy</small></span>
-        <span class="st done">Obtenue</span>
-      </li>
-      <li>
-        <span class="logo"><img src="assets/logos/unow.svg" alt="Unow" width="121" height="20"></span>
-        <span><b>MOOC IA &amp; RH</b><small>Unow</small></span>
-        <span class="st done">Obtenue</span>
-      </li>
-      <li>
-        <span class="logo"><img src="assets/logos/sap.svg" alt="SAP" width="412" height="204"></span>
-        <span><b>SuccessFactors Employee Central, Core and Position Management</b><small>SAP</small></span>
-        <span class="st">En cours</span>
-      </li>
-      <li>
-        <span class="logo"><img src="assets/logos/oracle.svg" alt="Oracle" width="231" height="30"></span>
-        <span><b>Fusion Cloud HCM Foundations Associate</b><small>Oracle</small></span>
-        <span class="st">En préparation</span>
-      </li>
-      <li>
-        <span class="logo"><span class="txt">Le Cercle SIRH</span></span>
-        <span><b>MOOC Le Cercle SIRH</b><small>Le Cercle SIRH</small></span>
-        <span class="st">En cours</span>
-      </li>
+    <ul class="certs">
+      <li><img src="assets/logos/scrumstudy.png" alt="ScrumStudy" width="196" height="64"><b>Scrum Fundamentals Certified</b><span class="st done">Obtenue</span></li>
+      <li><img src="assets/logos/unow.svg" alt="Unow" width="121" height="20"><b>MOOC IA &amp; RH</b><span class="st done">Obtenue</span></li>
+      <li><img src="assets/logos/sap.svg" alt="SAP" width="412" height="204"><b>SuccessFactors Employee Central, Core and Position Management</b><span class="st">En cours</span></li>
+      <li><img src="assets/logos/oracle.svg" alt="Oracle" width="231" height="30"><b>Fusion Cloud HCM Foundations Associate</b><span class="st">En préparation</span></li>
+      <li><span class="txt">Le Cercle SIRH</span><b>MOOC Le Cercle SIRH</b><span class="st">En cours</span></li>
     </ul>
   </div>
 </section>
 
-<section class="part" id="competences" aria-labelledby="h-comp">
+<section class="bloc" id="competences" aria-labelledby="h-comp">
   <div class="wrap">
-    <h2 class="draw" id="h-comp">Compétences</h2>
-    <div class="skills reveal">
-      <div>
-        <h3>Outils SIRH</h3>
-        <ul>
-          <li>Workday <small>· chez Swiss Life</small></li>
-          <li>UKG <small>· PeopleAsk, au quotidien</small></li>
-          <li>Sopra HR (HR Access) <small>· extraction de l'organigramme</small></li>
-          <li>Kélio <small>· gestion des temps</small></li>
-          <li>Bealink (Syfadis) <small>· formation</small></li>
-          <li>Cegedim Teams RH <small>· notions</small></li>
-          <li>SAP SuccessFactors, Oracle HCM <small>· en certification</small></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Méthodes</h3>
-        <ul>
-          <li>Expression de besoin et règles de gestion</li>
-          <li>Recette : scénarios, anomalies, bilan</li>
-          <li>Accompagnement au changement</li>
-          <li>Gestion de projet agile (Scrum)</li>
-          <li>Administration du personnel, notions de paie</li>
-          <li>Droit du travail individuel et collectif</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Bureautique et données</h3>
-        <ul>
-          <li>Excel avancé <small>· tableaux croisés, contrôles de cohérence</small></li>
-          <li>Word, PowerPoint</li>
-          <li>Power BI <small>· notions</small></li>
-        </ul>
-        <h3 class="next">Langues</h3>
-        <ul>
-          <li>Français <small>· langue maternelle</small></li>
-          <li>Anglais <small>· A2</small></li>
-        </ul>
-      </div>
+    <h2 class="draw" id="h-comp" style="--b:var(--rose)">Compétences</h2>
+    <div class="skills">
+      <div><h3>Outils SIRH</h3><ul>
+        <li>Workday<small>Accompagnement des utilisateurs chez Swiss Life</small></li>
+        <li>UKG<small>PeopleAsk, au quotidien</small></li>
+        <li>Sopra HR (HR Access)<small>Extraction de l'organigramme</small></li>
+        <li>Kélio<small>Gestion des temps</small></li>
+        <li>Bealink (Syfadis)<small>Plateforme de formation</small></li>
+        <li>Cegedim Teams RH<small>Notions</small></li>
+        <li>SAP SuccessFactors, Oracle HCM<small>En certification</small></li></ul></div>
+      <div><h3>Méthodes</h3><ul>
+        <li>Expression de besoin et règles de gestion</li><li>Recette : scénarios, anomalies, bilan</li><li>Accompagnement au changement</li><li>Gestion de projet agile (Scrum)</li><li>Administration du personnel, notions de paie</li><li>Droit du travail individuel et collectif</li></ul></div>
+      <div><h3>Bureautique et données</h3><ul>
+        <li>Excel avancé<small>Tableaux croisés, contrôles de cohérence</small></li><li>Word, PowerPoint</li><li>Power BI<small>Notions</small></li></ul>
+        <h3 class="next">Langues</h3><ul><li>Français<small>Langue maternelle</small></li><li>Anglais<small>A2</small></li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="part contact" id="contact" aria-labelledby="h-contact">
+<section class="bloc contact" id="contact" aria-labelledby="h-contact">
   <div class="wrap">
-    <h2 class="draw" id="h-contact">Contact</h2>
-    <div>
-      <p class="reveal">Pour un projet SIRH, une question sur Silvarô ou une opportunité, écrivez-moi.</p>
-      <a class="mail" href="mailto:noemie.victor7@gmail.com">noemie.victor7@gmail.com</a>
-      <button class="copy" type="button" id="copy" data-mail="noemie.victor7@gmail.com">Copier l'adresse</button>
-      <p class="sr" aria-live="polite" id="copied"></p>
-      <p class="more">
-        <a href="https://www.linkedin.com/in/noemievictor" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="assets/cv-noemie-victor.pdf" download>CV (PDF)</a>
-      </p>
+    <h2 id="h-contact">Écrivez-moi</h2>
+    <p class="chapo">Pour un projet SIRH, une question sur Silvarô ou une opportunité.</p>
+    <a class="mail" href="mailto:noemie.victor7@gmail.com">noemie.victor7@gmail.com</a>
+    <div class="actions">
+      <button class="btn plein" type="button" id="copy" data-mail="noemie.victor7@gmail.com">Copier l'adresse</button>
+      <a class="btn" href="https://www.linkedin.com/in/noemievictor" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="assets/cv-noemie-victor.pdf" download>Télécharger mon CV</a>
     </div>
+    <p class="sr" aria-live="polite" id="copied"></p>
   </div>
 </section>
-
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Noémie Victor</span>
-    <details>
+<footer><div class="wrap"><span>© 2026 Noémie Victor</span><details>
       <summary>Mentions légales</summary>
       <p>Éditrice et responsable de la publication : Noémie Victor, noemie.victor7@gmail.com. Hébergement : Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Ce site ne dépose aucun cookie et ne mesure pas l'audience. Les logos appartiennent à leurs propriétaires respectifs.</p>
-    </details>
-  </div>
-</footer>
+    </details></div></footer>
 
 <script>
 (()=>{
+  const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Trait « Aujourd'hui » du planning, calculé à partir de septembre 2021
+  const n=new Date(), m=(n.getFullYear()-2021)*12+n.getMonth()-8+n.getDate()/31, auj=document.getElementById('auj');
+  if(m>0&&m<84){auj.style.setProperty('--d',m);auj.hidden=false}
+
   // Démo : chargée seulement à la demande. Sur petit écran, elle s'ouvre dans un nouvel onglet.
   const SIRH='https://sirh.noemie-victor.fr', fig=document.getElementById('demo-silvaro'), shot=document.getElementById('launch');
   let demo=null;
-  const small=()=>matchMedia('(max-width: 760px)').matches;
   const start=e=>{
-    if(small()){if(e.currentTarget!==shot)window.open(SIRH,'_blank','noopener');return}
+    if(matchMedia('(max-width: 760px)').matches){if(e.currentTarget!==shot)window.open(SIRH,'_blank','noopener');return}
     e.preventDefault();
     demo=document.createElement('iframe');
-    demo.src=SIRH;demo.title='Silvarô SIRH, démo interactive';demo.referrerPolicy='strict-origin-when-cross-origin';
-    shot.replaceWith(demo);fig.classList.add('on');demo.focus();
-    fig.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    demo.src=SIRH;demo.title='Silvarô SIRH, démo interactive';demo.referrerPolicy='strict-origin-when-cross-origin';demo.allow='fullscreen';
+    shot.replaceWith(demo);fig.classList.add('on');demo.focus({preventScroll:true});
+    fig.scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});
   };
-  // Plein écran : lance la démo si besoin, puis l'agrandit à tout l'écran
   const fs=document.getElementById('fs');
   if(!document.fullscreenEnabled)fs.hidden=true;
   fs.addEventListener('click',e=>{
@@ -546,11 +562,10 @@ h2,.project>h3{background-image:linear-gradient(var(--accent),var(--accent));bac
   document.getElementById('launch-btn').addEventListener('click',start);
   document.getElementById('reload').onclick=()=>{if(!demo)return;demo.src='about:blank';setTimeout(()=>demo.src=SIRH,50)};
 
-
-  // Apparitions au défilement (une seule fois par élément)
+  // Apparitions au défilement, une seule fois par élément
   const els=document.querySelectorAll('.reveal,.draw');
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  if(!calme&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.05});
     els.forEach(el=>io.observe(el));
   }else els.forEach(el=>el.classList.add('in'));
 
