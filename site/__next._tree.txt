@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/1rscutpcaaak2.css","style"]
+:HC["/",""]
+:HL["assets/logos/scrumstudy.png","image"]
+:HL["assets/logos/unow.svg","image"]
+:HL["assets/logos/sap.svg","image"]
+:HL["assets/logos/oracle.svg","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"YMOsTFtsvNb51aNCrEYkn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

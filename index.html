@@ -78,18 +78,19 @@ h1{font-size:clamp(3.75rem,9.6vw,9rem);line-height:.86;margin-left:-.04em}
 .piste i{position:absolute;top:0;bottom:0;left:calc(var(--d)/var(--mois)*100%);width:2px;background:#fff}
 .barre{position:absolute;z-index:1;top:0;bottom:0;left:calc(var(--d)/var(--mois)*100% + 2px);width:calc((var(--f) - var(--d))/var(--mois)*100% - 4px);display:flex;align-items:center;padding:0 12px;border-radius:6px;font-weight:600;white-space:nowrap;text-decoration:none;overflow:hidden;transition:filter 160ms ease}
 .barre:hover{text-decoration:underline}
-.b-rose{background:var(--rose)}.b-bleu{background:var(--bleu);color:#fff}.b-vert{background:var(--foret);color:#fff}
+.b-rose{background:var(--rose)}.b-bleu{background:var(--bleu);color:#fff}.b-vert{background:var(--foret);color:#fff}.b-nova{background:#0d4f63;color:#fff}
 .barre.point{overflow:visible;padding:0}
 .barre.point span{position:absolute;right:calc(100% + 10px);color:var(--encre)}
 .auj{position:absolute;top:0;bottom:0;left:calc(var(--d)/var(--mois)*100%);width:0;border-left:2px dashed var(--encre);pointer-events:none}
-.plan>:nth-child(-n+2){grid-row:1}.plan>:nth-child(3),.plan>:nth-child(4){grid-row:2}.plan>:nth-child(5),.plan>:nth-child(6){grid-row:3}.plan>:nth-child(7),.plan>:nth-child(8){grid-row:4}
+.plan>:nth-child(-n+2){grid-row:1}.plan>:nth-child(3),.plan>:nth-child(4){grid-row:2}.plan>:nth-child(5),.plan>:nth-child(6){grid-row:3}.plan>:nth-child(7),.plan>:nth-child(8){grid-row:4}.plan>:nth-child(9),.plan>:nth-child(10){grid-row:5}
 .plan>:nth-child(2n+1){grid-column:1}.plan>:nth-child(2n){grid-column:2}
-.plan>.calque{grid-column:2;grid-row:1/5;position:relative;pointer-events:none}
+.plan>.calque{grid-column:2;grid-row:1/6;position:relative;pointer-events:none}
 .auj b{position:absolute;top:0;left:0;padding-left:8px;font-size:.9375rem;font-weight:700;line-height:28px;white-space:nowrap;background:#fff;padding-right:6px}
 
 /* Projets */
 .bloc{padding:96px 0}
 .foret{background:var(--foret);color:#fff}
+.nova{background:#0d4f63}
 .rose{background:var(--rose)}
 .brume{background:var(--brume)}
 #p3{max-width:14.2em}
@@ -102,13 +103,17 @@ h1{font-size:clamp(3.75rem,9.6vw,9rem);line-height:.86;margin-left:-.04em}
 .demo iframe:fullscreen{height:100vh}
 .demo-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
 .demo-act p{flex:1 1 20em;max-width:36em}
-.demo:not(.on)~.demo-act #reload,.demo.on~.demo-act #launch-btn{display:none}
+.demo:not(.on)~.demo-act .reload,.demo.on~.demo-act .launch{display:none}
 .recit{display:grid;grid-template-columns:repeat(12,1fr);gap:40px;margin-top:72px}
 .recit>div{grid-column:span 4}
 .recit h3{margin-bottom:10px}
 .ecrans{display:grid;grid-template-columns:945fr 775fr;gap:24px;margin-top:72px}
 .ecrans img{border-radius:8px}
 .ecrans figcaption{margin-top:12px}
+.polices{display:grid;grid-template-columns:4fr 8fr;gap:24px 40px;align-items:center;margin-top:72px}
+.polices h3{margin-bottom:10px}
+.polices figure{display:grid;gap:12px}
+.polices img{width:100%;border-radius:8px}
 .livr{margin:80px 0 24px;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;font-stretch:112%;letter-spacing:-.02em}
 .fiches{display:grid;grid-template-columns:5fr 7fr;gap:24px;color:var(--encre)}
 .fiche{background:#fff;border-radius:8px;padding:28px}
@@ -212,7 +217,7 @@ footer details p{max-width:46em}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.plis summary svg{transition:none}}
 
 @media (max-width:1000px){
-  .recit>div{grid-column:1/-1!important;max-width:40em}.recit{gap:28px;grid-template-columns:1fr}.ecrans{grid-template-columns:1fr}
+  .recit>div{grid-column:1/-1!important;max-width:40em}.recit{gap:28px;grid-template-columns:1fr}.ecrans,.polices{grid-template-columns:1fr}
   .etude,.droits,.excerpts{grid-template-columns:1fr}.etude{gap:40px}
   .etudes{grid-template-columns:1fr 1fr}
   .index{grid-template-columns:1fr}
@@ -308,6 +313,10 @@ footer details p{max-width:46em}
         <div class="piste"><i style="--d:4"></i><i style="--d:16"></i><i style="--d:28"></i><i style="--d:40"></i><i style="--d:52"></i><i style="--d:64"></i><i style="--d:76"></i>
           <a class="barre b-vert point" href="#silvaro" style="--d:63;--f:64.4"><span>Silvarô SIRH</span></a>
         </div>
+        <div class="nom">En équipe</div>
+        <div class="piste"><i style="--d:4"></i><i style="--d:16"></i><i style="--d:28"></i><i style="--d:40"></i><i style="--d:52"></i><i style="--d:64"></i><i style="--d:76"></i>
+          <a class="barre b-nova point" href="#dermanova" style="--d:62;--f:65"><span>Dermanova SIRH</span></a>
+        </div>
         <div class="calque" aria-hidden="true"><div class="auj" id="auj" hidden><b>Aujourd'hui</b></div></div>
       </div>
     </div>
@@ -324,13 +333,13 @@ footer details p{max-width:46em}
       <p class="chapo">Une entreprise fictive de 470 salariés, cinq profils, et un outil en ligne que vous pouvez essayer maintenant.</p>
     </div>
     <figure class="demo" id="demo-silvaro">
-      <a class="shot" id="launch" href="https://sirh.noemie-victor.fr/?visite=manager" target="_blank" rel="noopener"><img src="assets/silvaro-accueil.jpg" alt="Page d'accueil de Silvarô SIRH, vue par un manager" width="1280" height="1000"><span class="btn plein">Commencer la visite guidée</span></a>
+      <a class="shot" href="https://sirh.noemie-victor.fr/?visite=manager" target="_blank" rel="noopener"><img src="assets/silvaro-accueil.jpg" alt="Page d'accueil de Silvarô SIRH, vue par un manager" width="1280" height="1000"><span class="btn plein">Commencer la visite guidée</span></a>
     </figure>
     <div class="demo-act">
       <p>La visite guidée vous connecte en manager et dure deux minutes. Vous pouvez aussi explorer seul·e avec un autre profil. Les données sont fictives et repartent à zéro chaque nuit.</p>
-      <button class="btn" type="button" id="launch-btn">Explorer librement</button>
-      <button class="btn" type="button" id="reload">Recharger</button>
-      <button class="btn" type="button" id="fs">Plein écran</button>
+      <button class="btn launch" type="button">Explorer librement</button>
+      <button class="btn reload" type="button">Recharger</button>
+      <button class="btn fs" type="button">Plein écran</button>
       <a class="btn" href="https://sirh.noemie-victor.fr" target="_blank" rel="noopener">Nouvel onglet</a>
     </div>
 
@@ -441,6 +450,40 @@ footer details p{max-width:46em}
   </div>
 </section>
 
+<section class="bloc foret nova" id="dermanova" aria-labelledby="p4">
+  <div class="wrap">
+    <div class="entete">
+      <h2 id="p4">Dermanova, le SIRH que nous construisons à trois</h2>
+      <p class="chapo">Le projet annuel de mon master, commencé en novembre 2026 avec deux camarades de classe. Une biotech fictive de 490 collaborateurs, à Paris, Boston et Bâle.</p>
+    </div>
+    <figure class="demo" id="demo-dermanova">
+      <a class="shot" href="https://dermanova-sirh.fr" target="_blank" rel="noopener"><img src="assets/dermanova-accueil.jpg" alt="Page d'accueil de Dermanova SIRH, vue par un manager : sa journée, ses actions à traiter et son parcours RH" width="1920" height="1140" loading="lazy"><span class="btn plein">Ouvrir Dermanova</span></a>
+    </figure>
+    <div class="demo-act">
+      <p>La démo s'ouvre sur le site public de l'entreprise et ses offres d'emploi. Le SIRH se trouve derrière « Espace collaborateurs », avec un compte. Les données sont fictives.</p>
+      <button class="btn reload" type="button">Recharger</button>
+      <button class="btn fs" type="button">Plein écran</button>
+      <a class="btn" href="https://dermanova-sirh.fr" target="_blank" rel="noopener">Nouvel onglet</a>
+    </div>
+
+    <div class="recit">
+      <div><h3>Le sujet</h3><p>Livrer en huit semaines un SIRH en ligne par vibe coding : nous décrivons le besoin, l'IA écrit le code, nous vérifions le métier. Le cahier des charges impose un socle de gestion des temps et des absences, un module spécialisé et trois rôles.</p></div>
+      <div><h3>Mon rôle</h3><p>Je suis prompt lead. L'une de nous est Product Owner, une autre tient le cahier de prompts. J'ai conçu l'outil avec mes propres connaissances RH : je formule les demandes à l'IA, je contrôle ce qu'elle produit et je la reprends quand elle s'éloigne du métier.</p></div>
+      <div><h3>Ce que j'apprends</h3><p>J'ai appris directement sur le terrain, et cela n'a pas été facile. Le projet continue : la version 18 est en production, la suivante est en recette. Soutenance le 13 janvier 2027.</p></div>
+    </div>
+
+    <div class="polices">
+      <div><h3>Une police venue de Silvarô</h3><p>Nous avons repris les polices de Silvarô, Marcellus pour les titres et Manrope pour le texte. Pour un outil SIRH, le rendu est plus propre et plus professionnel.</p></div>
+      <figure><img src="assets/silvaro-titre.jpg" alt="Titre « Bonjour Thomas » dans Silvarô" width="1086" height="156" loading="lazy"><img src="assets/dermanova-titre.jpg" alt="Titre « Bonjour Olivier, voici votre journée ! » dans Dermanova, dans la même police" width="1560" height="224" loading="lazy"><figcaption>En haut Silvarô, en bas Dermanova.</figcaption></figure>
+    </div>
+
+    <div class="ecrans">
+      <figure><img src="assets/dermanova-planning-detail.jpg" alt="Planning d'équipe de Dermanova SIRH sur deux semaines, avec la couverture de chaque jour" width="1552" height="832" loading="lazy"><figcaption>Le planning d'une équipe : un point signale une demande en attente.</figcaption></figure>
+      <figure><img src="assets/dermanova-organigramme-detail.jpg" alt="Organigramme de Dermanova SIRH sur un globe : Boston, Paris et Bâle" width="1174" height="769" loading="lazy"><figcaption>L'organigramme s'ouvre sur un globe, site par site.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="bloc rose" id="etude" aria-labelledby="p2">
   <div class="wrap etude">
     <h2 id="p2">Que fait un consultant SIRH, et comment le devient-on ?</h2>
@@ -542,26 +585,29 @@ footer details p{max-width:46em}
   const n=new Date(), m=(n.getFullYear()-2021)*12+n.getMonth()-8+n.getDate()/31, auj=document.getElementById('auj');
   if(m>0&&m<84){auj.style.setProperty('--d',m);auj.hidden=false}
 
-  // Démo : chargée seulement à la demande. Sur petit écran, elle s'ouvre dans un nouvel onglet.
-  const SIRH='https://sirh.noemie-victor.fr', fig=document.getElementById('demo-silvaro'), shot=document.getElementById('launch');
-  let demo=null;
-  const start=e=>{
-    if(matchMedia('(max-width: 760px)').matches){if(e.currentTarget!==shot)window.open(SIRH,'_blank','noopener');return}
-    e.preventDefault();
-    demo=document.createElement('iframe');
-    demo.src=e.currentTarget===shot?shot.href:SIRH;demo.title='Silvarô SIRH, démo interactive';demo.referrerPolicy='strict-origin-when-cross-origin';demo.allow='fullscreen';
-    shot.replaceWith(demo);fig.classList.add('on');demo.focus({preventScroll:true});
-    fig.scrollIntoView({behavior:'instant',block:'start'});
+  // Démos : chargées seulement à la demande. Sur petit écran, elles s'ouvrent dans un nouvel onglet.
+  const installer=(id,url,titre)=>{
+    const fig=document.getElementById(id), act=fig.nextElementSibling, shot=fig.querySelector('.shot'), libre=act.querySelector('.launch'), fs=act.querySelector('.fs');
+    let demo=null;
+    const start=e=>{
+      if(matchMedia('(max-width: 760px)').matches){if(e.currentTarget!==shot)window.open(url,'_blank','noopener');return}
+      e.preventDefault();
+      demo=document.createElement('iframe');
+      demo.src=e.currentTarget===shot?shot.href:url;demo.title=titre;demo.referrerPolicy='strict-origin-when-cross-origin';demo.allow='fullscreen';
+      shot.replaceWith(demo);fig.classList.add('on');demo.focus({preventScroll:true});
+      fig.scrollIntoView({behavior:'instant',block:'start'});
+    };
+    if(!document.fullscreenEnabled)fs.hidden=true;
+    fs.addEventListener('click',e=>{
+      if(!demo)start(e);
+      if(demo&&demo.requestFullscreen)demo.requestFullscreen().catch(()=>window.open(url,'_blank','noopener'));
+    });
+    shot.addEventListener('click',start);
+    if(libre)libre.addEventListener('click',start);
+    act.querySelector('.reload').onclick=()=>{if(!demo)return;demo.src='about:blank';setTimeout(()=>demo.src=url,50)};
   };
-  const fs=document.getElementById('fs');
-  if(!document.fullscreenEnabled)fs.hidden=true;
-  fs.addEventListener('click',e=>{
-    if(!demo)start(e);
-    if(demo&&demo.requestFullscreen)demo.requestFullscreen().catch(()=>window.open(SIRH,'_blank','noopener'));
-  });
-  shot.addEventListener('click',start);
-  document.getElementById('launch-btn').addEventListener('click',start);
-  document.getElementById('reload').onclick=()=>{if(!demo)return;demo.src='about:blank';setTimeout(()=>demo.src=SIRH,50)};
+  installer('demo-silvaro','https://sirh.noemie-victor.fr','Silvarô SIRH, démo interactive');
+  installer('demo-dermanova','https://dermanova-sirh.fr','Dermanova SIRH, démo interactive');
 
   // La nuit des agents se joue tour par tour quand elle arrive à l'écran
   const nuit=document.querySelector('.nuit');
